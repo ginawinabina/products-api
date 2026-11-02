@@ -1,0 +1,9 @@
+package uk.ac.westminster.products_api;
+
+public class Discountable {
+
+    // A contract. No bodies, o fields, no constructor.
+    // Any class that implements this promises to provide both
+    void applyDiscount (double rate);
+    double getDiscountedPrice();
+}

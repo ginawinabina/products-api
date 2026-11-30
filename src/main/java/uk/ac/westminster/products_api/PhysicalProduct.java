@@ -12,7 +12,7 @@ implements Discountable {
     }
 
     public PhysicalProduct(Long id, String name, double price, double weightKg, String dimensions) {
-        super (id, name, price);
+        super(id, name, price);
         this.weightKg = weightKg;
         this.dimensions = dimensions;
     }
@@ -27,17 +27,19 @@ implements Discountable {
 
     @Override
     public String getSummary() {
-        return "Weight: " + getName() + "| Weight: " + weightKg;
+        return "Weight: " + getName() + "| Weight: " + getWeightKg();
     }
 
     @Override
-    public void applyDiscount (double rate) {
+    public void applyDiscount(double rate) {
         double capped = Math.min(rate, 0.20);
-
+        this.discountedPrice = getPrice() + (1 - capped);
     }
 
     @Override
-    public double getDicountedPrice() {
-        return 0.20;
+    public double getDiscountedPrice() {
+        return discountedPrice;
     }
+
 }
+

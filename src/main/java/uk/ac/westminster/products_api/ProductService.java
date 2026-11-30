@@ -54,8 +54,20 @@ public class ProductService {
 
         for (Product p : products) {
             summaries.add(p.getSummary());
+            if (p instanceof Discountable d) {
+                d.applyDiscount(0.10);
+            }
         }
         return summaries;
     }
 
+    public List<Product> getAllProducts() {
+        return products;
+    }
+
+    public Optional<Product> getProductById(Long id) {
+        return products.stream()
+                .filter(p -> p.getId().equals(id))
+                .findFirst();
+    }
 }

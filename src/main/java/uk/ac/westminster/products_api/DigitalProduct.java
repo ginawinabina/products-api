@@ -17,6 +17,7 @@ implements Discountable {
         super(id, name, price);
         this.downloadUrl = downloadUrl;
         this.fileSizeMB = fileSizeMB;
+        this.discountedPrice = price;
     }
 
     public String getDownloadUrl() {
@@ -42,5 +43,7 @@ implements Discountable {
     public double getDiscountedPrice() {
         return discountedPrice;
     }
+
+
 
 }
